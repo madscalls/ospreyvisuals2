@@ -215,7 +215,12 @@ export default function PortfolioTab({ api, notify, onAuthError }) {
       if (r) replaceItem(r.item);
     },
     moveTo: async (item, slug) => {
-      const r = await run(() => api.update(item.id, { category: slug }), 'Photo moved.');
+      // An automatic description names the old category: give it the new one's
+      const fromTitle = WORK_CATEGORIES.find((c) => c.slug === item.category)?.title;
+      const toTitle = WORK_CATEGORIES.find((c) => c.slug === slug)?.title;
+      const changes = { category: slug };
+      if (fromTitle && toTitle && item.alt === `${fromTitle} project by Osprey Visuals`) changes.alt = `${toTitle} project by Osprey Visuals`;
+      const r = await run(() => api.update(item.id, changes), 'Moved.');
       if (r) {
         replaceItem(r.item);
         setCovers((c) => Object.fromEntries(Object.entries(c).filter(([, id]) => id !== item.id)));

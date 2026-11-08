@@ -64,6 +64,9 @@ export function loadPortfolio() {
   return request;
 }
 
+/** The description the admin fills in when none is typed: "<Category> project by Osprey Visuals". */
+export const AUTO_ALT = /^.+ project by Osprey Visuals$/i;
+
 export const itemsFor = (data, slug) => data.items.filter((i) => i.category === slug);
 
 /**
@@ -77,7 +80,10 @@ export function searchItems(data, query, categories = []) {
   const scored = [];
   for (const item of data.items) {
     const tags = (item.tags || []).map((t) => t.toLowerCase());
-    const text = [tags.join(' '), item.alt, item.caption, titles[item.category]].join(' ').toLowerCase();
+    // The automatic description ("Wraps & Signage project by Osprey Visuals") isn't searched: it names the
+    // category the photo was uploaded to, which may not be where it is now
+    const alt = AUTO_ALT.test(item.alt || '') ? '' : item.alt;
+    const text = [tags.join(' '), alt, item.caption, titles[item.category]].join(' ').toLowerCase();
     if (!words.every((w) => text.includes(w))) continue;
     const score = words.reduce((n, w) => n + (tags.includes(w) ? 3 : tags.some((t) => t.includes(w)) ? 2 : 1), 0);
     scored.push({ item, score });
