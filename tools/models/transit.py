@@ -29,25 +29,34 @@ def mat(name, color, rough=0.5, metal=0.0, alpha=1.0):
     m.use_backface_culling = False
     return m
 
+def coat(m, weight=0.7, rough=0.06):
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Coat Weight'].default_value = weight
+    b.inputs['Coat Roughness'].default_value = rough
+    return m
+
 def srgb(h):
     h = h.lstrip('#')
     c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     return tuple(((v + 0.055) / 1.055) ** 2.4 if v > 0.04045 else v / 12.92 for v in c)
 
 M = {
-    'paint': mat('Body_Paint', srgb('f2f2f0'), 0.32, 0.1),
+    'paint': coat(mat('Body_Paint', srgb('f2f2f0'), 0.35, 0.05)),
     'glass': mat('Glass', srgb('10151b'), 0.06, 0.4),
     'trim': mat('Trim_Black', srgb('202224'), 0.75),
     'trimdark': mat('Trim_Inner', srgb('0c0c0d'), 0.9),
     'grille': mat('Trim_Grille', srgb('141516'), 0.5, 0.3),
     'chrome': mat('Chrome', srgb('c9ccd0'), 0.18, 0.95),
-    'head': mat('Light_Head', srgb('dfe4ea'), 0.08, 0.6),
-    'headin': mat('Light_Head_Inner', srgb('8c939b'), 0.15, 0.8),
+    'head': mat('Light_Head', srgb('2b3138'), 0.06, 0.7),
+    'headin': mat('Light_Head_Inner', srgb('c4cad1'), 0.12, 0.95),
     'tail': mat('Light_Tail', srgb('9a0f16'), 0.2, 0.1),
     'amber': mat('Light_Amber', srgb('d9820f'), 0.25),
     'tyre': mat('Wheel_Tire', srgb('1b1b1c'), 0.92),
     'rim': mat('Wheel_Rim', srgb('a9adb2'), 0.35, 0.8),
     'hub': mat('Wheel_Hub', srgb('d2d5d9'), 0.25, 0.9),
+    'fog': mat('Light_Fog', srgb('e8ecf0'), 0.1, 0.5),
+    'clear': mat('Light_Clear', srgb('d9dde2'), 0.1, 0.6),
+    'drl': mat('Light_DRL', srgb('ffffff'), 0.05, 0.2),
 }
 
 def obj_from_bm(name, bm, material):
@@ -85,7 +94,7 @@ ARCH_R = 0.47
 top = PchipInterpolator(*zip(*[
     (0.00, 2.745), (0.20, 2.770), (2.0, 2.776), (3.9, 2.772), (4.22, 2.745), (4.42, 2.66),
     (4.52, 2.48), (4.58, 2.24), (4.63, 2.12), (4.98, 1.75), (5.32, 1.405),
-    (5.56, 1.325), (5.80, 1.235), (5.98, 1.08),
+    (5.56, 1.33), (5.80, 1.255), (5.98, 1.17),
 ]))
 halfw = PchipInterpolator(*zip(*[
     (0.0, 1.012), (0.35, 1.03), (4.5, 1.03), (5.25, 1.025), (5.55, 1.005), (5.80, 0.965), (5.98, 0.90),
@@ -99,7 +108,7 @@ def ease(t):
     return t * t * (3 - 2 * t)
 
 def end_inset(x):
-    r_rear, r_front = 0.07, 0.16
+    r_rear, r_front = 0.07, 0.12
     if x < r_rear:
         d = r_rear - x
         return r_rear - math.sqrt(max(r_rear ** 2 - d ** 2, 0))
@@ -108,7 +117,7 @@ def end_inset(x):
         return r_front - math.sqrt(max(r_front ** 2 - d ** 2, 0))
     return 0.0
 
-NB, NC, NS, NR, NT = 4, 5, 16, 10, 6  # points: bottom, bottom corner, side, roof corner, roof
+NB, NC, NS, NR, NT = 4, 5, 16, 10, 14  # points: bottom, bottom corner, side, roof corner, roof
 
 def half_section(x):
     """Points (y_side, z_up) from bottom centre round the +Y side to the roof centre."""
@@ -137,16 +146,18 @@ def half_section(x):
         a = (math.pi / 2) * i / NR
         pts.append((ws - rt + rt * math.cos(a), y1 + rt * math.sin(a)))
     zr = pts[-1][0]
+    hood = ease((x - 5.36) / 0.12) * (1 - ease((x - 5.90) / 0.06))
     for i in range(1, NT + 1):
         yy = zr * (1 - i / NT)
         crown = 0.012 * (1 - (yy / max(zr, 1e-6)) ** 2)
-        pts.append((yy, t + crown))
+        dome = 0.022 * hood * (1 - ease((abs(yy) - 0.36) / 0.07))
+        pts.append((yy, t + crown + dome))
     return pts
 
 def stations():
     xs = set(np.round(np.arange(0, L + 1e-9, 0.05), 4))
     xs |= set(np.round(np.arange(0, 0.12, 0.01), 4))
-    xs |= set(np.round(np.arange(L - 0.22, L + 1e-9, 0.01), 4))
+    xs |= set(np.round(np.arange(L - 0.18, L + 1e-9, 0.01), 4))
     xs |= set(np.round(np.arange(4.15, 4.75, 0.012), 4))
     xs |= {L}
     return sorted(x for x in xs if 0 <= x <= L)
@@ -254,6 +265,15 @@ def box(name, size, loc, material, bevel=0.0, segs=3):
     smooth(ob, 40)
     return ob
 
+# ───────────── black trim laid on the body ─────────────
+# Rub strip along the bottom of each side, broken by the wheel arches
+for i, (x0, x1) in enumerate(((0.10, REAR_AXLE - ARCH_R - 0.07), (REAR_AXLE + ARCH_R + 0.07, FRONT_AXLE - ARCH_R - 0.07), (FRONT_AXLE + ARCH_R + 0.07, 5.82))):
+    side(f'Trim_RubStrip{i}', [(x0, 0.43), (x1, 0.43), (x1, 0.58), (x0, 0.58)], M['trim'], 0.006)
+# Black frame round the door glass
+side('Trim_WindowFrame', [(4.05, 1.43), (5.10, 1.43), (4.64, 2.09), (4.05, 2.09)], M['trim'], 0.005)
+# Passenger sliding-door rail
+laid('Trim_SlideRail_R', [(x, -1.4, z) for x, z in [(0.40, 1.60), (2.52, 1.60), (2.52, 1.635), (0.40, 1.635)]], M['trim'], 'Y', 0.008)
+
 # ───────────── glass ─────────────
 # Door glass: front edge follows the A-pillar
 side('Glass_Door', [(4.08, 1.46), (5.06, 1.46), (4.62, 2.06), (4.08, 2.06)], M['glass'], 0.007)
@@ -264,22 +284,37 @@ back('Glass_Rear_L', [(0.07, 1.62), (0.86, 1.62), (0.86, 2.42), (0.07, 2.42)], M
 back('Glass_Rear_R', [(-0.86, 1.62), (-0.07, 1.62), (-0.07, 2.42), (-0.86, 2.42)], M['glass'])
 
 # ───────────── lights ─────────────
-# Headlights sweep from the nose round the corner and back along the fender
-head_front = [(0.50, 1.03), (0.93, 1.06), (0.90, 1.20), (0.54, 1.165)]
+# Headlights: tall and swept, from beside the grille up the fender toward the windshield
+head_front = [(0.58, 1.175), (0.95, 1.19), (1.0, 1.15), (1.0, 0.96), (0.86, 0.93), (0.63, 1.01)]
 front('Light_Head_FL', head_front, M['head'])
 front('Light_Head_FR', mirror_y(head_front), M['head'])
-side('Light_Head_Side', [(5.62, 1.06), (5.92, 1.04), (5.90, 1.19), (5.66, 1.25)], M['head'])
+drl = [(0.62, 1.15), (0.94, 1.165), (0.95, 1.135), (0.64, 1.125)]
+front('Light_DRL_L', drl, M['drl'], 0.007)
+front('Light_DRL_R', mirror_y(drl), M['drl'], 0.007)
+for sgn, tag in ((1, 'L'), (-1, 'R')):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.05, depth=0.03, location=(L + 0.005, sgn * 0.80, 1.03), rotation=(0, math.pi / 2, 0))
+    pr = bpy.context.active_object
+    pr.name = f'Light_Head_Projector_{tag}'
+    pr.data.materials.append(M['headin'])
+side('Light_Head_Side', [(5.64, 1.245), (5.84, 1.222), (5.985, 1.195), (5.985, 0.97), (5.88, 0.95), (5.74, 1.09)], M['head'])
+side('Light_DRL_Side', [(5.68, 1.232), (5.86, 1.212), (5.985, 1.188), (5.985, 1.165), (5.86, 1.19), (5.70, 1.215)], M['drl'], 0.007)
 side('Light_Indicator', [(5.36, 0.96), (5.46, 0.96), (5.46, 1.00), (5.36, 1.00)], M['amber'], 0.005)
 # Tall tail lights in the rear pillars, wrapping onto the sides
-tail = [(0.86, 0.92), (0.985, 0.92), (0.985, 1.78), (0.86, 1.78)]
+tail = [(0.86, 1.12), (0.985, 1.12), (0.985, 1.80), (0.86, 1.80)]
+tail_low = [(0.86, 0.92), (0.985, 0.92), (0.985, 1.12), (0.86, 1.12)]
 back('Light_Tail_L', tail, M['tail'])
 back('Light_Tail_R', mirror_y(tail), M['tail'])
+back('Light_Clear_L', tail_low, M['clear'])
+back('Light_Clear_R', mirror_y(tail_low), M['clear'])
 back('Light_Brake_High', [(-0.22, 2.60), (0.22, 2.60), (0.22, 2.65), (-0.22, 2.65)], M['tail'], 0.005)
 
 # ───────────── trim ─────────────
-# Big trapezoid grille and the lower bumper intake
-front('Trim_Grille', [(-0.48, 0.70), (0.48, 0.70), (0.56, 1.0), (-0.56, 1.0)], M['grille'])
-front('Trim_Grille_Bar', [(-0.50, 0.84), (0.50, 0.84), (0.51, 0.86), (-0.51, 0.86)], M['chrome'], 0.006)
+# Big trapezoid grille (wider at the top) with three bright bars
+front('Trim_Grille', [(-0.47, 0.68), (0.47, 0.68), (0.60, 1.15), (-0.60, 1.15)], M['grille'])
+for k, z in enumerate((0.79, 0.92, 1.05)):
+    hw = 0.47 + (0.60 - 0.47) * (z - 0.68) / 0.47 - 0.03
+    front(f'Chrome_Grille_Bar{k}', [(-hw, z - 0.017), (hw, z - 0.017), (hw, z + 0.017), (-hw, z + 0.017)], M['chrome'], 0.009)
+front('Trim_Badge_Blank', [(-0.10, 0.955), (0.10, 0.955), (0.10, 1.005), (-0.10, 1.005)], M['trim'], 0.012)
 # Seams (wraps are cut at these on real vans): front door, sliding door (passenger), rear door centre, hood
 def seam_v(x, z0, z1):
     return [(x - 0.004, z0), (x + 0.004, z0), (x + 0.004, z1), (x - 0.004, z1)]
@@ -291,6 +326,9 @@ back('Trim_Seam_RearDoors', [(-0.004, 0.5), (0.004, 0.5), (0.004, 2.55), (-0.004
 # Door handles
 side('Trim_Handle_Front', [(4.16, 1.33), (4.34, 1.33), (4.34, 1.37), (4.16, 1.37)], M['trim'], 0.008)
 laid('Trim_Handle_Slide_R', [(x, -1.4, z) for x, z in [(3.70, 1.33), (3.88, 1.33), (3.88, 1.37), (3.70, 1.37)]], M['trim'], 'Y', 0.008)
+for sgn in (1, -1):
+    for z in (0.75, 1.45, 2.15):
+        box(f'Trim_Hinge_{"L" if sgn > 0 else "R"}{z}', (0.03, 0.05, 0.10), (-0.012, sgn * 0.985, z), M['trim'], 0.008)
 back('Trim_Handle_Rear', [(0.05, 1.25), (0.22, 1.25), (0.22, 1.29), (0.05, 1.29)], M['trim'], 0.008)
 
 # Black arch mouldings: a band round each wheel arch
@@ -332,16 +370,24 @@ box('Trim_Chassis', (L - 0.9, 1.7, 0.22), (L / 2, 0, 0.31), M['trimdark'])
 # Bumpers: dark plastic, rounded, wrapping round the corners
 box('Bumper_Front', (0.30, 2.10, 0.30), (L - 0.06, 0, 0.47), M['trim'], 0.08, 4)
 box('Bumper_Front_Lip', (0.18, 1.70, 0.08), (L + 0.02, 0, 0.33), M['trim'], 0.03)
+box('Bumper_Front_Intake', (0.02, 1.0, 0.12), (L + 0.095, 0, 0.42), M['trimdark'], 0.01)
+for sgn, tag in ((1, 'L'), (-1, 'R')):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.045, depth=0.02, location=(L + 0.09, sgn * 0.76, 0.45), rotation=(0, math.pi / 2, 0))
+    fl = bpy.context.active_object
+    fl.name = f'Light_Fog_{tag}'
+    fl.data.materials.append(M['fog'])
 box('Bumper_Rear', (0.24, 2.08, 0.24), (0.02, 0, 0.46), M['trim'], 0.06, 4)
 box('Bumper_Rear_Step', (0.20, 0.9, 0.05), (-0.08, 0, 0.56), M['trimdark'], 0.015)
-box('Trim_Plate_Front', (0.02, 0.52, 0.12), (L + 0.10, 0, 0.47), M['trimdark'], 0.005)
+box('Trim_Plate_Front', (0.02, 0.52, 0.12), (L + 0.10, 0, 0.56), M['trimdark'], 0.005)
 box('Trim_Plate_Rear', (0.02, 0.52, 0.12), (-0.11, 0, 0.75), M['trimdark'], 0.005)
 
-# Mirrors: arm and a tall housing (cargo-van mirrors are big)
+# Mirrors: two struts from the door, a tall housing, main glass above a small spotter glass
 for sgn, tag in ((1, 'L'), (-1, 'R')):
-    box(f'Mirror_Arm_{tag}', (0.10, 0.16, 0.05), (4.70, sgn * 1.08, 1.58), M['trim'], 0.015)
-    box(f'Mirror_Head_{tag}', (0.12, 0.13, 0.36), (4.66, sgn * 1.20, 1.74), M['trim'], 0.04, 4)
-    box(f'Mirror_Glass_{tag}', (0.01, 0.11, 0.30), (4.595, sgn * 1.20, 1.75), M['glass'], 0.01)
+    box(f'Mirror_Strut_Top_{tag}', (0.05, 0.20, 0.035), (4.74, sgn * 1.11, 1.86), M['trim'], 0.012)
+    box(f'Mirror_Strut_Low_{tag}', (0.05, 0.20, 0.035), (4.80, sgn * 1.11, 1.56), M['trim'], 0.012)
+    box(f'Mirror_Head_{tag}', (0.11, 0.24, 0.44), (4.72, sgn * 1.25, 1.72), M['trim'], 0.05, 5)
+    box(f'Mirror_Glass_{tag}', (0.01, 0.20, 0.27), (4.663, sgn * 1.25, 1.79), M['glass'], 0.012)
+    box(f'Mirror_Spotter_{tag}', (0.01, 0.20, 0.10), (4.663, sgn * 1.25, 1.57), M['chrome'], 0.012)
 
 # ───────────── wheels ─────────────
 def lathe(name, profile, material, segs=64):
