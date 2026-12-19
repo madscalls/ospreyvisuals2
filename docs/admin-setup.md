@@ -96,5 +96,11 @@ Visitor numbers come from **Cloudflare Web Analytics** (free, no cookies). To co
 4. Pages project → **Settings → Variables and secrets** → add a **secret** `CF_ANALYTICS_TOKEN` with that token.
 5. Push / redeploy. Until then the card says "not connected yet" and shows quote requests only.
 
+Notes:
+- Add the secret to **both** Production and Preview (Settings → Choose Environment). If the token is lost, roll it
+  (API Tokens → ⋯ → Roll) and update both.
+- Bot traffic is left out (`bot: 0`), matching the dashboard's "Exclude bots: Yes" view.
+- The site tag is already set: `54d6e4d558d54d8cb78eeb6201269cd9`.
+
 **Google Analytics (optional, public pages only):** add `VITE_GA_ID=G-XXXXXXXXXX` to `.env.production` and deploy.
 It never loads on /admin. The Privacy Policy already describes both tools.
