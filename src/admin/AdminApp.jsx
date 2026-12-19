@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { getApi, SIGN_OUT_URL } from './api';
 import PortfolioTab from './PortfolioTab.jsx';
 import QuotesTab from './QuotesTab.jsx';
+import AnalyticsCard from './AnalyticsCard.jsx';
 import './AdminApp.css';
 
 /**
@@ -91,6 +92,8 @@ export default function AdminApp() {
 
         {state.status === 'ready' && api && (
           <>
+            <AnalyticsCard api={api} onAuthError={onAuthError} />
+
             <nav className="admin__tabs" aria-label="Sections">
               {[
                 ['portfolio', 'Portfolio'],

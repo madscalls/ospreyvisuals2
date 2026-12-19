@@ -80,3 +80,21 @@ npx wrangler pages dev dist
 
 Open http://localhost:8788/admin. The dev email only works on localhost.
 For a look at the screen without any of this, build with `VITE_ADMIN_DEMO=1` (nothing is saved).
+
+## Analytics card (admin)
+
+The admin opens with a "Website visitors" card: visits per day (7/30/90 days), then on "Show details" the top
+traffic sources, most-viewed pages, devices, countries, plus quote requests (counted from the contact-form uploads).
+
+Visitor numbers come from **Cloudflare Web Analytics** (free, no cookies). To connect it, once:
+
+1. Cloudflare → **Analytics & Logs → Web Analytics → Add a site** → ospreyvisuals.com → automatic setup
+   (Cloudflare adds its small script to the pages itself; nothing to change in the code).
+2. Open the site's **Manage site** page and copy the **site tag** into `CF_WEB_ANALYTICS_SITE` in wrangler.toml.
+3. Cloudflare → **My Profile → API Tokens → Create token → Custom**: permission **Account · Account Analytics · Read**,
+   account: Osprey Visuals. Copy the token (shown once).
+4. Pages project → **Settings → Variables and secrets** → add a **secret** `CF_ANALYTICS_TOKEN` with that token.
+5. Push / redeploy. Until then the card says "not connected yet" and shows quote requests only.
+
+**Google Analytics (optional, public pages only):** add `VITE_GA_ID=G-XXXXXXXXXX` to `.env.production` and deploy.
+It never loads on /admin. The Privacy Policy already describes both tools.

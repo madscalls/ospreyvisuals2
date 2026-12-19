@@ -15,3 +15,10 @@ bucket_name = "ospreyvisuals-media"
 
 # ACCESS_TEAM_DOMAIN, ACCESS_AUD and ADMIN_EMAILS are set in the Cloudflare dashboard
 # (Pages project → Settings → Variables). Never put ADMIN_DEV_EMAIL there: it's for local testing only (.dev.vars).
+
+# Admin Analytics card (functions/api/admin/analytics.js). Not secret. The API token is a secret:
+# CF_ANALYTICS_TOKEN (Account → Account Analytics → Read), set in Pages → Settings → Variables and secrets.
+[vars]
+CF_ACCOUNT_ID = "03f3d716b19c17514e7e3b43b76bf5a1"
+# The Web Analytics "site tag" for ospreyvisuals.com (Cloudflare → Analytics & Logs → Web Analytics → the site → Manage site)
+CF_WEB_ANALYTICS_SITE = ""

@@ -17,6 +17,7 @@ import About from './pages/About/About.jsx';
 import Shop from './pages/Shop/Shop.jsx';
 import Contact from './pages/Contact/Contact.jsx';
 import { usePreloadPages } from './hooks/usePreloadPages.js';
+import { useGoogleAnalytics } from './hooks/useGoogleAnalytics.js';
 import './App.css';
 
 // The admin is its own page (no nav, artwork or page transitions), loaded only when someone opens /admin
@@ -44,6 +45,7 @@ function AdminPage() {
 function Site() {
   const location = useLocation();
   usePreloadPages(location.pathname);
+  useGoogleAnalytics(location.pathname); // public pages only; off until VITE_GA_ID is set
 
   const isGallery = location.pathname.startsWith('/work/');
   const isPolicy = POLICY_LIST.some((p) => p.path === location.pathname);

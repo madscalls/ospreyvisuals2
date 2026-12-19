@@ -158,6 +158,31 @@ export const demoApi = {
     covers[category] = itemId;
     return { category, itemId };
   },
+  // Sample numbers so the Analytics card can be tried
+  async analytics(days = 30) {
+    await wait(300);
+    const today = new Date();
+    const series = Array.from({ length: days }, (_, i) => {
+      const d = new Date(today.getTime() - (days - 1 - i) * 86400_000);
+      const visits = Math.round(18 + 10 * Math.sin(i / 3) + (i % 7 === 5 ? 14 : 0) + i * 0.4);
+      return { day: d.toISOString().slice(0, 10), visits, views: Math.round(visits * 2.6), quotes: i % 9 === 4 ? 1 : 0 };
+    });
+    const sum = (k) => series.reduce((n, d) => n + d[k], 0);
+    const rows = (pairs) => pairs.map(([name, visits]) => ({ name, visits, views: Math.round(visits * 2.4) }));
+    return {
+      from: series[0].day,
+      to: series[series.length - 1].day,
+      days,
+      connected: true,
+      error: null,
+      totals: { visits: sum('visits'), views: sum('views'), quotes: sum('quotes') },
+      series,
+      sources: rows([['Google', 312], ['Direct (typed in or bookmarked)', 188], ['Instagram', 64], ['Bing', 31], ['ChatGPT', 12], ['Facebook', 9]]),
+      pages: rows([['/', 402], ['/work', 210], ['/work/wraps-signage', 133], ['/services', 98], ['/contact', 77], ['/faq', 41]]),
+      devices: rows([['mobile', 401], ['desktop', 198], ['tablet', 17]]),
+      countries: rows([['United States', 588], ['Canada', 11], ['United Kingdom', 6]]),
+    };
+  },
   async quoteFiles() {
     await wait();
     return { requests: quotes.map((q) => ({ ...q })), keepDays: 180 };

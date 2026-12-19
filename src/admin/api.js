@@ -72,6 +72,7 @@ const realApi = {
   setCover: (category, itemId) => request(`/covers/${category}`, { method: 'PUT', body: { itemId } }),
   clearCover: (category) => request(`/covers/${category}`, { method: 'DELETE' }),
   quoteFiles: () => request('/quote-files'),
+  analytics: (days = 30) => request(`/analytics?days=${days}`),
   deleteQuote: (id) => request(`/quote-files/${id}`, { method: 'DELETE' }),
 };
 

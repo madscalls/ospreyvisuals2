@@ -208,7 +208,7 @@ export const POLICIES = {
     "blocks": [
       {
         "type": "p",
-        "text": "Effective date: October 29, 2026"
+        "text": "Effective date: December 18, 2026"
       },
       {
         "type": "h",
@@ -228,7 +228,7 @@ export const POLICIES = {
       },
       {
         "type": "p",
-        "text": "Our website infrastructure and hosting providers may automatically process basic technical data, such as IP address, browser information, requested pages, and security or access logs, to operate and protect the website. We have not represented that optional advertising pixels or dedicated visitor analytics are currently enabled."
+        "text": "Our website infrastructure and hosting providers may automatically process basic technical data, such as IP address, browser information, requested pages, and security or access logs, to operate and protect the website. We also measure how visitors find and use the website, as described in the cookies and analytics section below."
       },
       {
         "type": "h",
@@ -260,7 +260,7 @@ export const POLICIES = {
       },
       {
         "type": "p",
-        "text": "Our website or hosting services may use technical storage or similar mechanisms necessary for functionality and security. We may later introduce optional analytics, conversion measurement, advertising pixels, remarketing, or other tracking technologies (for example, tools offered by Google or Meta). These are possible future services, not a claim that they are currently deployed. Before activation, we will review the actual technologies, update this Policy and any required notices, and provide consent or opt-out choices where applicable. Browser settings may offer additional cookie controls."
+        "text": "Our website or hosting services may use technical storage or similar mechanisms necessary for functionality and security. We use Cloudflare Web Analytics to count visits, pages viewed, referring websites, device types and approximate country; it does not use cookies or track you across other websites. We may also use Google Analytics to understand how visitors find and use the website. Google Analytics may set cookies and processes data under Google's own privacy terms; you can opt out with Google's Analytics opt-out browser add-on (https://tools.google.com/dlpage/gaoptout) or your browser's cookie settings. We do not currently use advertising pixels or remarketing. Before adding any other tracking technology, we will update this Policy and provide consent or opt-out choices where applicable."
       },
       {
         "type": "h",
