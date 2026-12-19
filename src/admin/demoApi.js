@@ -165,7 +165,9 @@ export const demoApi = {
     const series = Array.from({ length: days }, (_, i) => {
       const d = new Date(today.getTime() - (days - 1 - i) * 86400_000);
       const visits = Math.round(18 + 10 * Math.sin(i / 3) + (i % 7 === 5 ? 14 : 0) + i * 0.4);
-      return { day: d.toISOString().slice(0, 10), visits, views: Math.round(visits * 2.6), quotes: i % 9 === 4 ? 1 : 0 };
+      const quotesFiles = i % 9 === 4 ? 1 : 0;
+      const quotesForm = i % 7 === 2 || i % 9 === 4 ? 1 : 0;
+      return { day: d.toISOString().slice(0, 10), visits, views: Math.round(visits * 2.6), quotes: quotesFiles + quotesForm, quotesFiles, quotesForm };
     });
     const sum = (k) => series.reduce((n, d) => n + d[k], 0);
     const rows = (pairs) => pairs.map(([name, visits]) => ({ name, visits, views: Math.round(visits * 2.4) }));
@@ -175,7 +177,7 @@ export const demoApi = {
       days,
       connected: true,
       error: null,
-      totals: { visits: sum('visits'), views: sum('views'), quotes: sum('quotes') },
+      totals: { visits: sum('visits'), views: sum('views'), quotes: sum('quotes'), quotesFiles: sum('quotesFiles'), quotesForm: sum('quotesForm') },
       series,
       sources: rows([['Google', 312], ['Direct (typed in or bookmarked)', 188], ['Instagram', 64], ['Bing', 31], ['ChatGPT', 12], ['Facebook', 9]]),
       pages: rows([['/', 402], ['/work', 210], ['/work/wraps-signage', 133], ['/services', 98], ['/contact', 77], ['/faq', 41]]),

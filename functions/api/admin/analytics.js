@@ -195,7 +195,14 @@ export async function onRequestGet({ request, env }) {
   for (let t = start.getTime(); t <= today.getTime() + 1; t += 86400_000) {
     const day = isoDay(new Date(t));
     const d = byDay.get(day);
-    series.push({ day, visits: d?.visits || 0, views: d?.views || 0, quotes: quotes.get(day) || 0 });
+    series.push({
+      day,
+      visits: d?.visits || 0,
+      views: d?.views || 0,
+      quotes: quotes.get(day) || 0, // all quote requests that day
+      quotesFiles: withFiles.get(day) || 0, // sent with files (deep orange dot)
+      quotesForm: withoutFiles.get(day) || 0, // form only, no files (light orange dot)
+    });
   }
 
   return json({
@@ -208,6 +215,8 @@ export async function onRequestGet({ request, env }) {
       visits: series.reduce((n, d) => n + d.visits, 0),
       views: series.reduce((n, d) => n + d.views, 0),
       quotes: series.reduce((n, d) => n + d.quotes, 0),
+      quotesFiles: series.reduce((n, d) => n + d.quotesFiles, 0),
+      quotesForm: series.reduce((n, d) => n + d.quotesForm, 0),
     },
     series,
     sources: traffic?.sources || [],

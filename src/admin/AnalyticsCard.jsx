@@ -66,7 +66,11 @@ export default function AnalyticsCard({ api, onAuthError }) {
           <div className="admin-stats__totals">
             <Total label="Visits" value={data.totals.visits} />
             <Total label="Page views" value={data.totals.views} />
-            <Total label="Quote requests" value={data.totals.quotes} />
+            <Total
+              label="Quote requests"
+              value={data.totals.quotes}
+              detail={data.totals.quotes ? `${fmt(data.totals.quotesFiles || 0)} with files · ${fmt(data.totals.quotesForm || 0)} form only` : ''}
+            />
           </div>
 
           <VisitsChart series={data.series} />
@@ -89,16 +93,17 @@ export default function AnalyticsCard({ api, onAuthError }) {
   );
 }
 
-function Total({ label, value }) {
+function Total({ label, value, detail }) {
   return (
     <div className="admin-stats__total">
       <span className="admin-stats__num">{fmt(value)}</span>
       <span className="admin-stats__label">{label}</span>
+      {detail && <span className="admin-stats__detail">{detail}</span>}
     </div>
   );
 }
 
-/** Visits per day as an area line; days with a quote request get an orange dot. */
+/** Visits per day as an area line. Quote requests get a dot: deep orange with files, light orange form only. */
 function VisitsChart({ series }) {
   const W = 640;
   const H = 140;
@@ -127,10 +132,18 @@ function VisitsChart({ series }) {
         <path d={line} className="admin-stats__line" />
         {series.map((d, i) => (
           <g key={d.day}>
-            {d.quotes > 0 && <circle cx={x(i)} cy={y(d.visits)} r="4" className="admin-stats__quote" />}
+            {quoteDots(d).map((kind, k, all) => (
+              <circle
+                key={kind}
+                cx={x(i) + (all.length > 1 ? (k ? 4.5 : -4.5) : 0)}
+                cy={y(d.visits)}
+                r="4"
+                className={`admin-stats__quote admin-stats__quote--${kind}`}
+              />
+            ))}
             <rect x={x(i) - (W / series.length) / 2} y={pad.top} width={W / series.length} height={H - pad.top - pad.bottom} className="admin-stats__hit">
               <title>
-                {dayLabel(d.day)}: {fmt(d.visits)} visits, {fmt(d.views)} page views{d.quotes ? `, ${d.quotes} quote request${d.quotes > 1 ? 's' : ''}` : ''}
+                {dayLabel(d.day)}: {fmt(d.visits)} visits, {fmt(d.views)} page views{quoteText(d)}
               </title>
             </rect>
             {i % labelEvery === 0 && (
@@ -142,7 +155,8 @@ function VisitsChart({ series }) {
         ))}
       </svg>
       <figcaption className="admin__note">
-        Visits per day. <span className="admin-stats__key" aria-hidden="true" /> = a day with a quote request.
+        Visits per day. <span className="admin-stats__key admin-stats__key--files" aria-hidden="true" /> quote request with
+        files, <span className="admin-stats__key admin-stats__key--form" aria-hidden="true" /> form only (no files).
       </figcaption>
     </figure>
   );
@@ -170,4 +184,19 @@ function TopList({ title, rows, empty }) {
       )}
     </div>
   );
+}
+
+/** Which dots a day gets. Older data without the split counts as "with files" (that's all that was counted then). */
+function quoteDots(d) {
+  const files = d.quotesFiles ?? d.quotes ?? 0;
+  const form = d.quotesForm ?? 0;
+  return [...(files > 0 ? ['files'] : []), ...(form > 0 ? ['form'] : [])];
+}
+
+function quoteText(d) {
+  if (!d.quotes) return '';
+  const parts = [];
+  if (d.quotesFiles) parts.push(`${d.quotesFiles} with files`);
+  if (d.quotesForm) parts.push(`${d.quotesForm} form only`);
+  return `, ${d.quotes} quote request${d.quotes > 1 ? 's' : ''}${parts.length ? ` (${parts.join(', ')})` : ''}`;
 }
