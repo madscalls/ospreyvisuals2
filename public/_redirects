@@ -1,0 +1,11 @@
+# Cloudflare Pages redirects. Old addresses Google still has (from earlier versions of the site)
+# go to the matching page here, with a permanent (301) redirect so search engines update them.
+
+/privacypolicy           /privacy   301
+/privacy-policy          /privacy   301
+/termsofservice          /terms     301
+/terms-of-service        /terms     301
+/termsandconditions      /terms     301
+/terms-and-conditions    /terms     301
+/refundpolicy            /refunds   301
+/refund-policy           /refunds   301
