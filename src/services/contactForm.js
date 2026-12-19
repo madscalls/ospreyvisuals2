@@ -43,6 +43,18 @@ export async function uploadQuoteFiles(files, turnstileToken, sender = {}) {
   return out.files;
 }
 
+/**
+ * Tells the admin's analytics card that a request without files came in (date only; requests with files are
+ * counted from their upload folders). Fire and forget: it can never block or fail the customer's message.
+ */
+function countQuoteRequest() {
+  try {
+    fetch(`${import.meta.env.BASE_URL}api/quote-ping`, { method: 'POST', keepalive: true }).catch(() => {});
+  } catch {
+    /* ignore */
+  }
+}
+
 export async function sendContactForm(formData, uploaded = []) {
   if (uploaded.length) {
     formData.set(
@@ -66,6 +78,7 @@ export async function sendContactForm(formData, uploaded = []) {
     const res = await fetch(ENDPOINT, { method: 'POST', body: formData, headers: { Accept: 'application/json' } });
     const json = await res.json().catch(() => ({}));
     if (!res.ok || json.success === false) throw new Error(json.message || `Send failed (${res.status})`);
+    if (!uploaded.length) countQuoteRequest();
     return;
   }
 

@@ -2,7 +2,8 @@
   GET /api/admin/analytics?days=30: visitor numbers for the admin's Analytics card.
 
   Visits, top traffic sources, top pages, devices and countries come from Cloudflare Web Analytics
-  (cookie-free), read through Cloudflare's GraphQL API. Quote requests come from our own storage.
+  (cookie-free), read through Cloudflare's GraphQL API. Quote requests come from our own storage:
+  upload folders in R2 (requests with files) plus the quote_pings table in D1 (requests without files).
 
   Settings (Cloudflare Pages → Settings → Variables and secrets):
     CF_ANALYTICS_TOKEN        secret: an API token with only "Account → Account Analytics → Read"
@@ -11,6 +12,7 @@
   Without them the card says "not connected yet" and still shows quote requests.
 */
 import { json } from '../../_lib/http.js';
+import { PING_TABLE_SQL } from '../../_lib/quotePings.js';
 
 const ENDPOINT = 'https://api.cloudflare.com/client/v4/graphql';
 
@@ -128,7 +130,7 @@ async function cloudflareNumbers(env, from, to) {
   };
 }
 
-/** Quote requests per day, from the folders the contact form uploads into (quotes/<day>/<request>/). */
+/** Quote requests with files, per day, from the folders the contact form uploads into (quotes/<day>/<request>/). */
 async function quoteRequests(env, from) {
   const perDay = new Map();
   let cursor;
@@ -145,6 +147,23 @@ async function quoteRequests(env, from) {
     cursor = page.truncated ? page.cursor : undefined;
   } while (cursor && seen < 10000);
   return new Map([...perDay].map(([day, ids]) => [day, ids.size]));
+}
+
+/** Quote requests sent without files, from the dates the contact form records (functions/api/quote-ping.js). */
+async function quotePings(env, from) {
+  if (!env.DB) return new Map();
+  await env.DB.prepare(PING_TABLE_SQL).run();
+  const { results } = await env.DB.prepare('SELECT day, COUNT(*) AS n FROM quote_pings WHERE day >= ? GROUP BY day')
+    .bind(from)
+    .all();
+  return new Map((results || []).map((r) => [r.day, r.n]));
+}
+
+/** Adds the per-day counts of two maps. */
+export function addCounts(a, b) {
+  const out = new Map(a);
+  for (const [day, n] of b) out.set(day, (out.get(day) || 0) + n);
+  return out;
 }
 
 export async function onRequestGet({ request, env }) {
@@ -164,7 +183,11 @@ export async function onRequestGet({ request, env }) {
       trafficError = err.message;
     }
   }
-  const quotes = await quoteRequests(env, from).catch(() => new Map());
+  const [withFiles, withoutFiles] = await Promise.all([
+    quoteRequests(env, from).catch(() => new Map()),
+    quotePings(env, from).catch(() => new Map()),
+  ]);
+  const quotes = addCounts(withFiles, withoutFiles);
 
   // One row per day, gaps filled with zeros, so the chart has no holes
   const byDay = new Map((traffic?.days || []).map((d) => [d.date, d]));

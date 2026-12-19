@@ -63,3 +63,11 @@ CREATE TABLE IF NOT EXISTS audit_log (
 --   2026-11-04  ALTER TABLE portfolio_items ADD COLUMN tags TEXT NOT NULL DEFAULT '';
 --   2026-11-07  ALTER TABLE portfolio_items ADD COLUMN link TEXT NOT NULL DEFAULT '';
 --               then the CREATE TABLE portfolio_photos and CREATE INDEX portfolio_photos_item statements above
+
+-- Dates of quote requests sent without files, for the admin's Website visitors card (requests with files
+-- are counted from their R2 upload folders). Date only, nothing personal. The functions create it on first use.
+CREATE TABLE IF NOT EXISTS quote_pings (
+  id  INTEGER PRIMARY KEY AUTOINCREMENT,
+  day TEXT NOT NULL,
+  at  TEXT NOT NULL
+);

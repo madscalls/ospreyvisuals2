@@ -100,6 +100,8 @@ Notes:
 - Add the secret to **both** Production and Preview (Settings → Choose Environment). If the token is lost, roll it
   (API Tokens → ⋯ → Roll) and update both.
 - Bot traffic is left out (`bot: 0`), matching the dashboard's "Exclude bots: Yes" view.
+- Quote requests = requests with files (their R2 upload folders) + requests without files (the form records the
+  date in the D1 table `quote_pings`, created automatically; nothing personal is stored).
 - The site tag is already set: `54d6e4d558d54d8cb78eeb6201269cd9`.
 
 **Google Analytics (optional, public pages only):** add `VITE_GA_ID=G-XXXXXXXXXX` to `.env.production` and deploy.
