@@ -21,4 +21,4 @@ bucket_name = "ospreyvisuals-media"
 [vars]
 CF_ACCOUNT_ID = "03f3d716b19c17514e7e3b43b76bf5a1"
 # The Web Analytics "site tag" for ospreyvisuals.com (Cloudflare → Analytics & Logs → Web Analytics → the site → Manage site)
-CF_WEB_ANALYTICS_SITE = ""
+CF_WEB_ANALYTICS_SITE = "54d6e4d558d54d8cb78eeb6201269cd9"
