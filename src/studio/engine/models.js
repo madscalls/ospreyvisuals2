@@ -393,7 +393,7 @@ export function buildSticker({ shape = 'rounded', size = 4 } = {}) {
 /* ───────────────────────── Real model files (.glb) ───────────────────────── */
 
 const GLASS = /glass|window|windshield|windscreen|screen/i;
-const NO_WRAP = /wheel|tyre|tire|rim|brake|light|lamp|chrome|grill|grille|mirror|plate|interior|seat|bumper|exhaust/i;
+const NO_WRAP = /wheel|tyre|tire|rim|trim|seam|brake|light|lamp|chrome|grill|grille|mirror|plate|interior|seat|bumper|exhaust/i;
 const PAINT = /paint|body|car_?body|exterior|shell/i;
 
 /**
@@ -428,6 +428,13 @@ export async function loadGlbModel(config) {
     const names = `${o.name} ${mats.map((m) => m.name).join(' ')}`;
     const isGlass = glass.test(names) || mats.some((m) => m.transparent && m.opacity < 0.95);
     o.userData.wrap = !isGlass && !noWrap.test(names);
+    if (!o.userData.wrap) {
+      // Glass, lights and trim sit on the body: draw them after the projected graphics so they stay on top
+      o.renderOrder = 3;
+      mats.forEach((m) => {
+        m.transparent = true;
+      });
+    }
     if (o.userData.wrap) {
       const tris = (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
       const key = mats[0];

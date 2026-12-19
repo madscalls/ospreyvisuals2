@@ -37,6 +37,14 @@ Customers put their own pictures and text on a **yard sign, sticker, Transit van
    "Custom" option (the roadmap's custom-design tool), a "Design your own" button on Services or
    Contact, or a nav item.
 
+## Our own models (Blender)
+
+`public/models/transit.glb` (1.3 MB) is made by `tools/models/transit.py`, a Blender script that builds the
+van at real size: lofted body with the shoulder crease and roof tumblehome, high-roof cap, arches, glass,
+swept headlights, grille, tail lights, seams, mirrors, bumpers, tyres and steel wheels. To rebuild it:
+`pip install bpy scipy` (Python 3.13 for Blender 5.3) then `python tools/models/transit.py public/models/transit.glb`.
+Change the numbers at the top (profile points, axles, widths) to reshape it.
+
 ## Swapping in a real 3D model
 
 The built-in van and pickup are drawn in code (`src/studio/engine/models.js`). To use a real model:

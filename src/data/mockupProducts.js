@@ -48,7 +48,9 @@ export const MOCKUP_PRODUCTS = [
     id: 'van',
     label: 'Transit van',
     blurb: 'High-roof cargo van (Ford Transit size)',
-    builder: 'van',
+    builder: 'van', // fallback if the model file can't load
+    // Made in Blender for Osprey Visuals (tools/models/transit.py): Transit high-roof, real size
+    model: { url: '/models/transit.glb', rotateY: 0, length: 5.98 },
     size: { l: 235, h: 109 },
     views: [
       { id: 'left', label: 'Driver side' },
