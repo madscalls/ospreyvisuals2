@@ -78,8 +78,11 @@ async function runQuery(env, query) {
 
 async function cloudflareNumbers(env, from, to) {
   // Values go in as JSON strings, which are also valid GraphQL strings
-  const filter = `{ siteTag: ${JSON.stringify(String(env.CF_WEB_ANALYTICS_SITE))}, date_geq: ${JSON.stringify(from)}, date_leq: ${JSON.stringify(to)} }`;
-  const build = (withVisits) => {
+  // bot: 0 matches the dashboard's "Exclude bots: Yes" setting
+  const filterFor = (noBots) =>
+    `{ siteTag: ${JSON.stringify(String(env.CF_WEB_ANALYTICS_SITE))}, date_geq: ${JSON.stringify(from)}, date_leq: ${JSON.stringify(to)}${noBots ? ', bot: 0' : ''} }`;
+  const build = (withVisits, noBots) => {
+    const filter = filterFor(noBots);
     const groups = (dims, limit, order) => `rumPageloadEventsAdaptiveGroups(filter: ${filter}, limit: ${limit}, orderBy: [${order}]) {
         count
         ${withVisits ? 'sum { visits }' : ''}
@@ -98,13 +101,21 @@ async function cloudflareNumbers(env, from, to) {
     }
   }`;
   };
+  // Try the fullest query first. If the account doesn't expose the bot filter
+  // or the "visits" total, drop that piece and try again.
+  let withVisits = true;
+  let noBots = true;
   let acc;
-  try {
-    acc = await runQuery(env, build(true));
-  } catch (err) {
-    // Some accounts don't expose the "visits" total: fall back to page views only
-    if (!/visits/i.test(err.detail || '')) throw err;
-    acc = await runQuery(env, build(false));
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      acc = await runQuery(env, build(withVisits, noBots));
+      break;
+    } catch (err) {
+      const detail = err.detail || '';
+      if (noBots && /\bbot\b/i.test(detail)) noBots = false;
+      else if (withVisits && /visits/i.test(detail)) withVisits = false;
+      else throw err;
+    }
   }
   const rows = (list) =>
     (list || []).map((r) => ({ ...r.dimensions, views: r.count || 0, visits: r.sum?.visits ?? r.count ?? 0 }));
