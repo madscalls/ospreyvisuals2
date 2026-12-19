@@ -1,0 +1,334 @@
+/* Admin → Mockups: list of customer mockups, and one mockup in 3D with pinned team notes */
+
+.admin-btn--quiet {
+  background: transparent;
+  border-color: transparent;
+  color: #6b6357;
+}
+
+.admin-mockups__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+.admin-mockups__card {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #e6dccb;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  display: grid;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.admin-mockups__card:hover,
+.admin-mockups__card:focus-visible {
+  border-color: var(--ov-orange);
+  box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.35);
+}
+.admin-mockups__card img,
+.admin-mockups__nothumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--ov-paper);
+  display: block;
+}
+.admin-mockups__info {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.8rem 0.9rem 1rem;
+}
+.admin-mockups__excerpt {
+  font-size: 0.88rem;
+  color: #4a443b;
+}
+
+.admin-status {
+  justify-self: start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #eee6d8;
+}
+.admin-status--new {
+  background: var(--ov-orange);
+  color: #fff;
+}
+.admin-status--reviewing {
+  background: #fde7c2;
+}
+.admin-status--changes {
+  background: #fbd5d0;
+  color: #8a1c12;
+}
+.admin-status--approved {
+  background: #d4efd9;
+  color: #1d5b2c;
+}
+.admin-status--done {
+  background: #e3e3e3;
+  color: #555;
+}
+
+/* One mockup */
+.admin-mockup__back {
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 0.75rem;
+}
+.admin-mockup__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.admin-mockup__head h1 {
+  font-size: 1.5rem;
+}
+.admin-mockup__status {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.admin-mockup__status select {
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #cdbda2;
+  background: #fff;
+}
+.admin-mockup__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 1rem;
+  align-items: start;
+}
+.admin-mockup__side {
+  display: grid;
+  gap: 1rem;
+}
+.admin-mockup__box {
+  padding: 1rem 1.1rem;
+}
+.admin-mockup__box h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+.admin-mockup__box h3 {
+  font-size: 0.9rem;
+  margin: 0.8rem 0 0.25rem;
+}
+.admin-mockup__quote {
+  white-space: pre-wrap;
+  background: #faf6ee;
+  border-left: 3px solid var(--ov-orange);
+  padding: 0.5rem 0.7rem;
+  border-radius: 0 6px 6px 0;
+}
+.admin-mockup__box textarea,
+.admin-mockup__draft textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.92rem;
+  border: 1px solid #cdbda2;
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  resize: vertical;
+  margin: 0.3rem 0;
+}
+.admin-mockup__staff {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: 0.9rem;
+}
+.admin-mockup__general {
+  display: grid;
+  justify-items: start;
+}
+.admin-mockup__pins {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.admin-mockup__pins li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.4rem;
+  border-radius: 8px;
+}
+.admin-mockup__pins li.is-active {
+  background: #fff1e6;
+}
+.admin-mockup__pins p {
+  white-space: pre-wrap;
+}
+.admin-mockup__pin-n {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: 0;
+  background: var(--ov-orange);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 3D view */
+.admin-mockup-3d {
+  background: #fff;
+  border: 1px solid #e6dccb;
+  border-radius: 10px;
+  padding: 0.6rem;
+}
+.admin-mockup-3d__angles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+.admin-mockup-3d__stage {
+  position: relative;
+  height: min(62vh, 560px);
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 35%, #fbf5ea 0%, var(--ov-paper) 70%);
+  overflow: hidden;
+}
+.admin-mockup-3d__stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.admin-mockup-3d.is-pinning canvas {
+  cursor: crosshair;
+}
+.admin-mockup-3d.is-pinning .admin-mockup-3d__stage {
+  outline: 3px solid var(--ov-orange);
+  outline-offset: -3px;
+}
+.admin-mockup-3d__note {
+  position: absolute;
+  inset: 40% 1rem auto;
+  text-align: center;
+  color: #6b6357;
+}
+.admin-mockup-3d__hint {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #6b6357;
+  pointer-events: none;
+}
+.admin-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin: -0.85rem 0 0 -0.85rem;
+  border-radius: 50% 50% 50% 0;
+  border: 2px solid #fff;
+  background: var(--ov-orange);
+  color: #fff;
+  font: 700 0.8rem/1 var(--ov-font-body);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.admin-pin.is-active {
+  background: var(--ov-ink);
+  z-index: 2;
+}
+.admin-pin.is-behind {
+  opacity: 0.35;
+}
+.admin-mockup__pinbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.admin-mockup__draft {
+  margin-top: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--ov-orange);
+  border-radius: 10px;
+  padding: 0.8rem;
+}
+.admin-mockup__draft label {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.admin-mockup__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Files */
+.admin-mockup__files {
+  margin-top: 1rem;
+}
+.admin-mockup__files h2 {
+  font-size: 1.05rem;
+}
+.admin-mockup__files h3 {
+  font-size: 0.9rem;
+  margin: 1rem 0 0.4rem;
+}
+.admin-mockup__thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.6rem;
+}
+.admin-mockup__thumbs img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #e6dccb;
+  background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 14px 14px;
+}
+.admin-mockup__side-file {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+.admin-mockup__originals {
+  padding-left: 1.2rem;
+}
+.admin-mockup__danger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 1.5rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .admin-mockup__grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-mockup-3d__stage {
+    height: 52vh;
+  }
+}

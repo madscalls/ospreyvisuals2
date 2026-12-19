@@ -1,0 +1,23 @@
+/* /design: the Mockup Studio on plain paper, scrolling like the FAQ */
+.page-design {
+  width: min(100%, 1560px);
+  margin-inline: auto;
+  padding: clamp(0.25rem, 1.5vh, 1rem) var(--ov-gutter) clamp(2rem, 6vh, 4rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 2vh, 1.5rem);
+}
+
+.page-design .page-heading__title {
+  font-size: clamp(2.4rem, min(4.6vw, 8vh), 4.6rem);
+}
+
+.page-design .page-heading__body {
+  max-width: 44rem;
+}
+
+.page-design__loading {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--ov-ink-soft);
+}

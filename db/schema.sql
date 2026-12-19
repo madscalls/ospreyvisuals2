@@ -63,3 +63,31 @@ CREATE TABLE IF NOT EXISTS audit_log (
 --   2026-11-04  ALTER TABLE portfolio_items ADD COLUMN tags TEXT NOT NULL DEFAULT '';
 --   2026-11-07  ALTER TABLE portfolio_items ADD COLUMN link TEXT NOT NULL DEFAULT '';
 --               then the CREATE TABLE portfolio_photos and CREATE INDEX portfolio_photos_item statements above
+
+-- Mockups customers send from the Mockup Studio (/design). Files (3D snapshots, each designed side
+-- as a PNG, the customer's own pictures) are in R2 under `folder`; `files` lists them.
+-- `design` is the editor's document (layers, positions), so the admin can rebuild the 3D view.
+-- `pins` are staff notes, each pinned to a point on the 3D model (or general when it has no point).
+CREATE TABLE IF NOT EXISTS mockups (
+  id         TEXT PRIMARY KEY,                 -- 12 hex characters, made on the server
+  folder     TEXT NOT NULL,                    -- R2 prefix: mockups/<day>/<id>
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  updated_by TEXT NOT NULL DEFAULT '',         -- admin who last changed the status or notes
+  status     TEXT NOT NULL DEFAULT 'new',      -- new | reviewing | changes | approved | done
+  name       TEXT NOT NULL,
+  email      TEXT NOT NULL,
+  phone      TEXT NOT NULL DEFAULT '',
+  business   TEXT NOT NULL DEFAULT '',
+  product    TEXT NOT NULL,                    -- id from src/data/mockupProducts.js
+  details    TEXT NOT NULL DEFAULT '',         -- e.g. sticker shape/size, paint colour
+  note       TEXT NOT NULL DEFAULT '',         -- the customer's note
+  staff_note TEXT NOT NULL DEFAULT '',         -- the team's general note
+  design     TEXT NOT NULL,                    -- JSON
+  files      TEXT NOT NULL DEFAULT '[]',       -- JSON [{ key, kind: view|shot|original, name, size, view? }]
+  pins       TEXT NOT NULL DEFAULT '[]'        -- JSON [{ id, text, point, normal, author, at }]
+);
+
+CREATE INDEX IF NOT EXISTS mockups_created ON mockups (created_at);
+
+--   2026-12-18  CREATE TABLE mockups … and CREATE INDEX mockups_created (above) for the Mockup Studio

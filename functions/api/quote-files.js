@@ -6,6 +6,7 @@
 */
 import { json, fail, cleanText } from '../_lib/http.js';
 import { MAX_FILES, MAX_TOTAL_BYTES, checkQuoteFile, newQuoteFolder, uniqueNames } from '../_lib/quoteFiles.js';
+import { humanCheck } from '../_lib/turnstile.js';
 
 export async function onRequestPost({ request, env }) {
   if (!env.MEDIA || !env.TURNSTILE_SECRET) return fail(503, 'File uploads are not available right now.');
@@ -71,19 +72,4 @@ export async function onRequestPost({ request, env }) {
   return json({
     files: stored.map(({ key, name, size }) => ({ name, size, url: `${url.origin}/api/admin/quote-files/${key}` })),
   });
-}
-
-async function humanCheck(token, request, env, hostname) {
-  if (!token || typeof token !== 'string' || token.length > 2048) return false;
-  const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
-  const ip = request.headers.get('CF-Connecting-IP');
-  if (ip) body.set('remoteip', ip);
-  try {
-    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
-    const out = await res.json();
-    // Test keys report "example.com"; real keys report the page's hostname
-    return out.success === true && (out.hostname === hostname || out.hostname === 'example.com');
-  } catch {
-    return false;
-  }
 }

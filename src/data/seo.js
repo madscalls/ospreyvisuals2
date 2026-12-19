@@ -75,6 +75,11 @@ const STATIC_PAGES = {
     description:
       'Answers about vehicle wraps, yard signs, storefront signage, banners, business cards, logo design and ordering in Bradenton, Lakewood Ranch, Sarasota, Venice, North Port and Southwest Florida.',
   },
+  '/design': {
+    title: 'Mockup Studio: Design Your Sign, Sticker or Vehicle Wrap | Osprey Visuals',
+    description:
+      'Upload your logo and artwork, place it on a yard sign, sticker, Transit van or pickup truck, see it in 3D, and send the mockup to Osprey Visuals.',
+  },
   '/work/search': { title: 'Search | Work | Osprey Visuals', description: 'Search Osprey Visuals projects.', noindex: true },
 };
 
@@ -111,6 +116,7 @@ export const PRERENDER_ROUTES = [
   '/shop',
   '/contact',
   '/faq',
+  '/design',
   '/login',
   ...Object.values(POLICIES).map((p) => p.path),
 ];

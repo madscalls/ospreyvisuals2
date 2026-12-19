@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { getApi, SIGN_OUT_URL } from './api';
 import PortfolioTab from './PortfolioTab.jsx';
 import QuotesTab from './QuotesTab.jsx';
+import MockupsTab from './MockupsTab.jsx';
 import './AdminApp.css';
 
 /**
@@ -13,7 +14,14 @@ import './AdminApp.css';
 export default function AdminApp() {
   const [api, setApi] = useState(null);
   const [state, setState] = useState({ status: 'loading' });
-  const [tab, setTab] = useState('portfolio');
+  // The mockup email links to /admin#mockup=<id>: open straight on that mockup
+  const hashMockup = () => (typeof window !== 'undefined' ? (window.location.hash.match(/^#mockup=([0-9a-f]{12}|demo\d*)$/) || [])[1] || null : null);
+  const [tab, setTab] = useState(() => (hashMockup() ? 'mockups' : 'portfolio'));
+  const [openMockup, setOpenMockup] = useState(hashMockup);
+  const openMockupId = useCallback((id) => {
+    setOpenMockup(id);
+    window.history.replaceState(null, '', id ? `#mockup=${id}` : window.location.pathname);
+  }, []);
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
@@ -94,6 +102,7 @@ export default function AdminApp() {
             <nav className="admin__tabs" aria-label="Sections">
               {[
                 ['portfolio', 'Portfolio'],
+                ['mockups', 'Mockups'],
                 ['quotes', 'Quote files'],
                 ['shop', 'Shop'],
               ].map(([id, label]) => (
@@ -110,6 +119,7 @@ export default function AdminApp() {
             </nav>
 
             {tab === 'portfolio' && <PortfolioTab api={api} notify={notify} onAuthError={onAuthError} />}
+            {tab === 'mockups' && <MockupsTab api={api} notify={notify} onAuthError={onAuthError} openId={openMockup} onOpen={openMockupId} />}
             {tab === 'quotes' && <QuotesTab api={api} notify={notify} onAuthError={onAuthError} />}
             {tab === 'shop' && (
               <section className="admin__panel">

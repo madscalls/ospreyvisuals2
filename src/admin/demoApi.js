@@ -29,6 +29,52 @@ let quotes = [
     files: [{ name: 'storefront-measurements.pdf', size: 410000, url: '#', kind: 'pdf' }],
   },
 ];
+// One sample mockup (a van) so the Mockups tab can be tried. Its sides are drawn here on the fly.
+function demoSide(label, flip) {
+  const c = document.createElement('canvas');
+  c.width = 2048;
+  c.height = 940;
+  const x = c.getContext('2d');
+  x.fillStyle = '#2f8f4e';
+  x.fillRect(0, 470, 2048, 120);
+  x.fillStyle = '#1f1f1f';
+  x.font = 'bold 150px Jost, Arial, sans-serif';
+  x.textAlign = 'center';
+  x.fillText('RIVERA', flip ? 900 : 1150, 380);
+  x.font = 'bold 70px Jost, Arial, sans-serif';
+  x.fillText(`LANDSCAPING · 941-555-0142 · ${label}`, 1024, 700);
+  return c.toDataURL('image/png');
+}
+let mockups = null;
+function demoMockups() {
+  if (mockups) return mockups;
+  const left = demoSide('DRIVER', false);
+  const right = demoSide('PASSENGER', true);
+  mockups = [
+    {
+      id: 'demo1',
+      createdAt: daysAgo(0.2),
+      updatedAt: daysAgo(0.2),
+      updatedBy: '',
+      status: 'new',
+      customer: { name: 'Jamie Rivera', email: 'jamie@example.com', phone: '941-555-0142', business: 'Rivera Landscaping' },
+      product: 'van',
+      details: 'paint #f2f2f0',
+      note: 'Can the green stripe go all the way round? Phone number bigger on the back doors.',
+      staffNote: '',
+      pinCount: 0,
+      thumb: left,
+      files: [
+        { key: 'mockups/demo/left', kind: 'view', view: 'left', name: 'Driver side.png', size: 380000, url: left },
+        { key: 'mockups/demo/right', kind: 'view', view: 'right', name: 'Passenger side.png', size: 380000, url: right },
+      ],
+      pins: [],
+      design: { version: 1, product: 'van', options: {}, paint: '#f2f2f0', panels: {} },
+    },
+  ];
+  return mockups;
+}
+
 const wait = (ms = 250) => new Promise((r) => setTimeout(r, ms));
 const now = () => new Date().toISOString();
 const ME = 'owner@example.com';
@@ -161,6 +207,39 @@ export const demoApi = {
   async quoteFiles() {
     await wait();
     return { requests: quotes.map((q) => ({ ...q })), keepDays: 180 };
+  },
+  async mockups() {
+    await wait();
+    return { mockups: demoMockups().map(({ files, pins, design, ...m }) => ({ ...m, pinCount: pins.length })) };
+  },
+  async mockup(id) {
+    await wait();
+    const m = demoMockups().find((x) => x.id === id);
+    if (!m) throw Object.assign(new Error('Mockup not found.'), { status: 404 });
+    return { mockup: { ...m } };
+  },
+  async updateMockup(id, changes) {
+    await wait();
+    const m = demoMockups().find((x) => x.id === id);
+    Object.assign(m, changes.status ? { status: changes.status } : {}, changes.staffNote !== undefined ? { staffNote: changes.staffNote } : {}, { updatedBy: ME, updatedAt: now() });
+    return { mockup: { ...m } };
+  },
+  async addPin(id, pin) {
+    await wait();
+    const m = demoMockups().find((x) => x.id === id);
+    m.pins = [...m.pins, { id: Math.random().toString(16).slice(2, 10), text: pin.text, point: pin.point || null, normal: pin.normal || null, author: ME, at: now() }];
+    return { pins: m.pins };
+  },
+  async removePin(id, pinId) {
+    await wait();
+    const m = demoMockups().find((x) => x.id === id);
+    m.pins = m.pins.filter((p) => p.id !== pinId);
+    return { pins: m.pins };
+  },
+  async deleteMockup(id) {
+    await wait();
+    mockups = demoMockups().filter((x) => x.id !== id);
+    return { deleted: id };
   },
   async deleteQuote(id) {
     await wait();

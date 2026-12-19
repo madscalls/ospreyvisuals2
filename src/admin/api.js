@@ -73,6 +73,12 @@ const realApi = {
   clearCover: (category) => request(`/covers/${category}`, { method: 'DELETE' }),
   quoteFiles: () => request('/quote-files'),
   deleteQuote: (id) => request(`/quote-files/${id}`, { method: 'DELETE' }),
+  mockups: () => request('/mockups'),
+  mockup: (id) => request(`/mockups/${id}`),
+  updateMockup: (id, changes) => request(`/mockups/${id}`, { method: 'PATCH', body: changes }),
+  addPin: (id, pin) => request(`/mockups/${id}/pins`, { method: 'POST', body: pin }),
+  removePin: (id, pinId) => request(`/mockups/${id}/pins/${pinId}`, { method: 'DELETE' }),
+  deleteMockup: (id) => request(`/mockups/${id}`, { method: 'DELETE' }),
 };
 
 export async function getApi() {
