@@ -9,3 +9,7 @@
 /terms-and-conditions    /terms     301
 /refundpolicy            /refunds   301
 /refund-policy           /refunds   301
+
+# Review QR code on invoices: opens Google's "write a review" form for the Osprey Visuals profile.
+# 302 (temporary) on purpose, so the target can change without reprinting the code.
+/review                  https://search.google.com/local/writereview?placeid=ChIJ43HJEjtdoaARSS1wwsqI1wo   302

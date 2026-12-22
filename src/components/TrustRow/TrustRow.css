@@ -35,11 +35,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.35rem 0.9rem 0.35rem 0.7rem;
+  padding: 0.1rem 0.75rem 0.1rem 0.6rem; /* slim, so the band stays the height the tagline had */
   background: #fffaf1;
   border: 1px solid rgba(201, 80, 15, 0.35);
   border-radius: 999px;
-  box-shadow: 0 2px 8px rgba(31, 31, 31, 0.08);
   color: var(--ov-ink);
   text-decoration: none;
   text-transform: none;
@@ -55,6 +54,16 @@ a.trust-row__badge:focus-visible {
   color: var(--ov-orange);
   font-size: 1.05em;
   letter-spacing: 0.08em;
+}
+
+/* Narrower laptops and tablets on their side: tighter spacing keeps the band on one line */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .trust-row {
+    gap: 0.3rem 1rem;
+  }
+  .trust-row li {
+    letter-spacing: 0.03em;
+  }
 }
 
 /* Phones: one point per line, left-aligned, smaller */
