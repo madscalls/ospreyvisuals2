@@ -43,6 +43,26 @@
   color: var(--ov-ink);
 }
 
+/* The closing lines and, floating just above them, the service-area line. The line is positioned so it takes no
+   height: the page is one screen and on short laptops there's only a sliver of room between values and closing. */
+.page-about__end {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+}
+
+.page-about__end .page-about__closing {
+  margin-top: 0;
+}
+
+.page-about__location {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: clamp(0.3rem, 0.9vh, 0.8rem);
+  white-space: nowrap;
+}
+
 /* The coastal scene: right side, nearly full height, down to the bottom of the screen (no footer on this page) */
 .hero-scene--about {
   width: 72%;
@@ -87,6 +107,7 @@
   }
 }
 
+.app--intro .page-about__location,
 .app--intro .page-about__closing {
   animation: ov-fade-up 600ms var(--ov-ease) 1050ms both;
 }
@@ -137,8 +158,18 @@
     order: 3;
   }
 
-  .page-about__closing {
+  .page-about__end {
     order: 4;
+    margin-top: 0;
+  }
+
+  .page-about__location {
+    position: static;
+    margin-bottom: 0.75rem;
+    white-space: normal;
+  }
+
+  .page-about__closing {
     margin-top: 0;
     font-size: 1rem;
   }

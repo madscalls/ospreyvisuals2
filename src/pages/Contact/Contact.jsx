@@ -20,7 +20,7 @@ export default function Contact() {
 
       <section className="page-contact__main" aria-labelledby="contact-title">
         <PageHeading id="contact-title" eyebrow="Let's create something" title="Get in" accent="touch.">
-          <p>Have a project, idea, or just want to talk through options? Fill out the form and we'll get back to you as soon as possible.</p>
+          <p>Have a project, idea, or just want to talk through options? Fill out the form and we'll get back to you within 1 business day.</p>
         </PageHeading>
         <ContactForm />
       </section>

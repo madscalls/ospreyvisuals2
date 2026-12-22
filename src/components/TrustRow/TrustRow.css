@@ -1,0 +1,72 @@
+.trust-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem clamp(1rem, 2.2vw, 2.4rem);
+}
+
+.trust-row li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--ov-fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ov-ink);
+}
+
+.trust-row__icon {
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  fill: none;
+  stroke: var(--ov-orange);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trust-row__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.7rem;
+  background: #fffaf1;
+  border: 1px solid rgba(201, 80, 15, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(31, 31, 31, 0.08);
+  color: var(--ov-ink);
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+a.trust-row__badge:hover,
+a.trust-row__badge:focus-visible {
+  border-color: var(--ov-orange);
+}
+
+.trust-row__stars {
+  color: var(--ov-orange);
+  font-size: 1.05em;
+  letter-spacing: 0.08em;
+}
+
+/* Phones: one point per line, left-aligned, smaller */
+@media (max-width: 900px) {
+  .trust-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0 1.5rem;
+  }
+  .trust-row li {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+}

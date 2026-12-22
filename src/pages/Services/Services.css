@@ -123,3 +123,8 @@
     order: 3;
   }
 }
+
+/* Service-area line under the intro sentence */
+.page-services__location {
+  margin-top: 0.45rem;
+}

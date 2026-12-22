@@ -100,7 +100,7 @@ function Site() {
       </main>
 
       {/* Every page gets the small print. The tagline is left off Contact (its contact-details row takes that spot), Services, About, Work, galleries and policies (their content runs to the bottom) */}
-      <Footer compact={noFooter} />
+      <Footer compact={noFooter} trust={location.pathname === '/'} />
     </div>
   );
 }

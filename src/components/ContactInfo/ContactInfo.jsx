@@ -9,7 +9,7 @@ export default function ContactInfo() {
   const items = [
     { icon: callIcon, label: 'Call Us', value: CONTACT.phone, href: CONTACT.phoneHref },
     { icon: emailIcon, label: 'Email Us', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
-    { icon: visitIcon, label: 'Visit Us', value: CONTACT.visit },
+    { icon: visitIcon, label: 'Serving', value: CONTACT.serving }, // no storefront yet: the service area takes the old "Visit Us" slot
   ];
   return (
     <ul className="contact-info" aria-label="Other ways to reach us">

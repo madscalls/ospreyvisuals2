@@ -1,4 +1,5 @@
 import PageHeading from '../../components/PageHeading/PageHeading.jsx';
+import LocationLine from '../../components/LocationLine/LocationLine.jsx';
 import ServiceCatalog from '../../components/ServiceCatalog/ServiceCatalog.jsx';
 import splash1400 from '../../assets/images/services/sky-splash-1400.webp';
 import splash2200 from '../../assets/images/services/sky-splash-2200.webp';
@@ -30,7 +31,8 @@ export default function Services() {
           rule={false}
           divider={false}
         >
-          <p>Design, print, build, and bring your ideas to life – all in one place.</p>
+          <p>Design, print &amp; install under one roof.</p>
+          <LocationLine className="page-services__location" />
         </PageHeading>
       </section>
 

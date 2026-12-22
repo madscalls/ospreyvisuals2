@@ -1,5 +1,6 @@
 import Button from '../Button/Button.jsx';
 import Divider from '../Divider/Divider.jsx';
+import LocationLine from '../LocationLine/LocationLine.jsx';
 import quoteHover from '../../assets/images/ui/quote-button-hover.svg';
 import './Hero.css';
 
@@ -22,6 +23,8 @@ export default function Hero() {
         From wraps and signage to print and promotional products, we create powerful visuals that make your
         business seen, remembered, and chosen.
       </p>
+
+      <LocationLine className="hero__location" />
 
       <div className="hero__actions">
         <Button to="/contact" image={quoteHover} tone size="lg">

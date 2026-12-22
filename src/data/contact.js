@@ -3,7 +3,7 @@ export const CONTACT = {
   phone: '941-408-5184',
   phoneHref: 'tel:+19414085184',
   email: 'ospreyvisualsfl@gmail.com',
-  visit: 'Coming soon',
+  serving: 'Sarasota, Manatee & Charlotte',
 };
 
 // Social profiles: icons on the Contact page and in the footer, and the business details search engines read
