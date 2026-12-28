@@ -134,21 +134,35 @@ export default function PhotoCard({ item, index, total, isCover, onMove, onDragS
           </ol>
         </div>
         <label className="admin-field">
-          <span>Description (for screen readers and Google)</span>
+          <span className="admin-field__label">
+            Description <em className="admin-field__tag">Hidden</em>
+          </span>
           <input
             value={alt}
             maxLength={200}
             onChange={(e) => setAlt(e.target.value)}
             onBlur={() => saveField('alt', alt)}
-            placeholder="e.g. Sunset palm wrap on a black F-150"
+            placeholder="e.g. Black F-150 with an orange and white partial wrap"
+            aria-describedby={`alt-hint-${item.id}`}
           />
+          <small id={`alt-hint-${item.id}`} className="admin-field__hint">Say what's in the photo. Google and screen readers use it; visitors don't see it.</small>
         </label>
         <label className="admin-field">
-          <span>Caption (optional, shown under the post)</span>
-          <input value={caption} maxLength={160} onChange={(e) => setCaption(e.target.value)} onBlur={() => saveField('caption', caption)} placeholder="e.g. Osprey Visuals" />
+          <span className="admin-field__label">
+            Caption <em className="admin-field__tag admin-field__tag--shown">Shown under the post</em>
+          </span>
+          <input
+            value={caption}
+            maxLength={160}
+            onChange={(e) => setCaption(e.target.value)}
+            onBlur={() => saveField('caption', caption)}
+            placeholder="e.g. Partial wrap for a Venice landscaping company · done in 2 days"
+            aria-describedby={`caption-hint-${item.id}`}
+          />
+          <small id={`caption-hint-${item.id}`} className="admin-field__hint">Tell the job's story: what was done · type of business, city · size or turnaround. Optional.</small>
         </label>
         <label className="admin-field">
-          <span>Link (optional: the caption becomes clickable)</span>
+          <span className="admin-field__label">Link</span>
           <input
             value={link}
             maxLength={300}
@@ -156,7 +170,9 @@ export default function PhotoCard({ item, index, total, isCover, onMove, onDragS
             onChange={(e) => setLink(e.target.value)}
             onBlur={() => saveField('link', link)}
             placeholder="e.g. https://ospreyvisuals.com"
+            aria-describedby={`link-hint-${item.id}`}
           />
+          <small id={`link-hint-${item.id}`} className="admin-field__hint">Optional. Makes the caption clickable, e.g. to the customer's website.</small>
         </label>
         <label className="admin-field">
           <span>Tags (separate with commas; people can search these on the Work page)</span>

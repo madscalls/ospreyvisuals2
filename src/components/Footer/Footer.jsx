@@ -23,7 +23,7 @@ export default function Footer({ compact = false, trust = false }) {
               <span className="footer__script">Always with purpose.</span>
             </p>
           )}
-          <Divider className="footer__divider" />
+          {!trust && <Divider className="footer__divider" />}
         </>
       )}
       <div className="footer__legal">

@@ -52,6 +52,7 @@
   /* A bit larger than the site's body text, and wider than the headline column so it reaches toward the scene */
   font-size: clamp(0.9rem, 2.2vh, 1.3rem);
   line-height: 1.5;
+  font-weight: 500; /* a touch heavier so it reads clearly over the paper texture */
   color: var(--ov-ink-soft);
   width: clamp(26rem, 37vw, 38rem);
   max-width: none;

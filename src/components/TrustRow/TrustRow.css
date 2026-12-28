@@ -1,41 +1,32 @@
+/* Three short lines, stacked and centred: the Google badge, "Free quotes", "Reply within 1 business day" */
 .trust-row {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  gap: 0.4rem clamp(0.75rem, 1.4vw, 1.5rem);
+  gap: clamp(0.15rem, 0.5vh, 0.35rem);
+  text-align: center;
 }
 
 .trust-row li {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
   font-size: var(--ov-fs-eyebrow);
   font-weight: 600;
+  line-height: 1.25;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ov-ink);
-}
-
-.trust-row__icon {
-  flex: none;
-  width: 1.3em;
-  height: 1.3em;
-  fill: none;
-  stroke: var(--ov-orange);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .trust-row__badge {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.1rem 0.75rem 0.1rem 0.6rem; /* slim, so the band stays the height the tagline had */
+  padding: 0.1rem 0.75rem 0.1rem 0.6rem; /* slim, to keep the band short on one-screen layouts */
   background: #fffaf1;
   border: 1px solid rgba(201, 80, 15, 0.35);
   border-radius: 999px;
@@ -56,24 +47,8 @@ a.trust-row__badge:focus-visible {
   letter-spacing: 0.08em;
 }
 
-/* Narrower laptops and tablets on their side: tighter spacing keeps the band on one line */
-@media (min-width: 901px) and (max-width: 1200px) {
-  .trust-row {
-    gap: 0.3rem 0.75rem;
-  }
-  .trust-row li {
-    letter-spacing: 0.03em;
-  }
-}
-
-/* Phones: one point per line, left-aligned, smaller */
+/* Phones */
 @media (max-width: 900px) {
-  .trust-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.55rem;
-    padding: 0 1.5rem;
-  }
   .trust-row li {
     font-size: 0.72rem;
     letter-spacing: 0.06em;

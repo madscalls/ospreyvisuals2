@@ -459,16 +459,24 @@ export default function PortfolioTab({ api, notify, onAuthError }) {
           )}
           <div className="admin-batch__fields">
             <label className="admin-field">
-              <span>Description (for screen readers and Google{onePost || batch.length === 1 ? '' : '; goes on each post'})</span>
-              <input value={batchAlt} maxLength={200} onChange={(e) => setBatchAlt(e.target.value)} placeholder={`${categoryTitle} project by Osprey Visuals`} />
+              <span className="admin-field__label">
+                Description <em className="admin-field__tag">Hidden</em>
+                {onePost || batch.length === 1 ? '' : <span className="admin-field__aside"> goes on each post</span>}
+              </span>
+              <input value={batchAlt} maxLength={200} onChange={(e) => setBatchAlt(e.target.value)} placeholder="e.g. Black F-150 with an orange and white partial wrap" aria-describedby="batch-alt-hint" />
+              <small id="batch-alt-hint" className="admin-field__hint">Say what's in the photo. Google and screen readers use it; visitors don't see it. Left blank, it says “{categoryTitle} project by Osprey Visuals”.</small>
             </label>
             <label className="admin-field">
-              <span>Caption (optional, shown under the post)</span>
-              <input value={batchCaption} maxLength={160} onChange={(e) => setBatchCaption(e.target.value)} placeholder="e.g. Osprey Visuals" />
+              <span className="admin-field__label">
+                Caption <em className="admin-field__tag admin-field__tag--shown">Shown under the post</em>
+              </span>
+              <input value={batchCaption} maxLength={160} onChange={(e) => setBatchCaption(e.target.value)} placeholder="e.g. Partial wrap for a Venice landscaping company · done in 2 days" aria-describedby="batch-caption-hint" />
+              <small id="batch-caption-hint" className="admin-field__hint">Tell the job's story: what was done · type of business, city · size or turnaround. Optional.</small>
             </label>
             <label className="admin-field">
-              <span>Link (optional: the caption becomes clickable)</span>
-              <input value={batchLink} maxLength={300} inputMode="url" onChange={(e) => setBatchLink(e.target.value)} placeholder="e.g. https://ospreyvisuals.com" />
+              <span className="admin-field__label">Link</span>
+              <input value={batchLink} maxLength={300} inputMode="url" onChange={(e) => setBatchLink(e.target.value)} placeholder="e.g. https://ospreyvisuals.com" aria-describedby="batch-link-hint" />
+              <small id="batch-link-hint" className="admin-field__hint">Optional. Makes the caption clickable, e.g. to the customer's website.</small>
             </label>
             <label className="admin-field">
               <span>{perPhoto ? 'Tags for all photos (separate with commas)' : 'Tags (separate with commas)'}</span>

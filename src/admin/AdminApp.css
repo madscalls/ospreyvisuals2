@@ -398,6 +398,43 @@
   border-color: transparent;
 }
 
+/* Field name, a small tag saying whether visitors see it, and a one-line explanation under the box */
+.admin-field__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--ov-ink);
+}
+
+.admin-field__tag {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: #ece4d6;
+  color: #5c564b;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.admin-field__tag--shown {
+  background: #fde7d9;
+  color: #9e3f0b;
+}
+
+.admin-field__aside {
+  font-weight: 400;
+  color: var(--ov-ink-soft);
+}
+
+.admin-field__hint {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #6b6458;
+}
+
 .admin-field--inline select {
   min-height: 40px;
   font-size: 0.88rem;

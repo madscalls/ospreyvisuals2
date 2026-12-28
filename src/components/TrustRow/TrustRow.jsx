@@ -1,13 +1,7 @@
 import { GOOGLE_REVIEWS, showGoogleReviews } from '../../data/reviews';
 import './TrustRow.css';
 
-const Icon = ({ children }) => (
-  <svg className="trust-row__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    {children}
-  </svg>
-);
-
-/** Homepage band above the small print: Google rating (once real numbers are in) and the free-quotes promise, side by side. */
+/** Homepage band above the small print, stacked and centred: Google rating (once real numbers are in), then the free-quotes promise on two lines. */
 export default function TrustRow() {
   const r = GOOGLE_REVIEWS;
   const stars = (
@@ -29,13 +23,8 @@ export default function TrustRow() {
           )}
         </li>
       )}
-      <li>
-        <Icon>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7v5l3 2" />
-        </Icon>
-        <span>Free quotes · reply within 1 business day</span>
-      </li>
+      <li className="trust-row__line">Free quotes</li>
+      <li className="trust-row__line">Reply within 1 business day</li>
     </ul>
   );
 }
