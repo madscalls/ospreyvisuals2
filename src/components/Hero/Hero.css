@@ -49,10 +49,12 @@
 }
 
 .hero__body {
-  font-size: var(--ov-fs-body);
-  line-height: 1.6;
+  /* A bit larger than the site's body text, and wider than the headline column so it reaches toward the scene */
+  font-size: clamp(0.9rem, 2.2vh, 1.3rem);
+  line-height: 1.5;
   color: var(--ov-ink-soft);
-  max-width: 26rem;
+  width: clamp(26rem, 37vw, 38rem);
+  max-width: none;
 }
 
 .hero__actions {
@@ -89,6 +91,7 @@
 
   .hero__body {
     font-size: 1rem;
+    width: auto;
   }
 
   .hero__actions {

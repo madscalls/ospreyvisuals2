@@ -6,7 +6,7 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.4rem clamp(1rem, 2.2vw, 2.4rem);
+  gap: 0.4rem clamp(0.75rem, 1.4vw, 1.5rem);
 }
 
 .trust-row li {
@@ -59,7 +59,7 @@ a.trust-row__badge:focus-visible {
 /* Narrower laptops and tablets on their side: tighter spacing keeps the band on one line */
 @media (min-width: 901px) and (max-width: 1200px) {
   .trust-row {
-    gap: 0.3rem 1rem;
+    gap: 0.3rem 0.75rem;
   }
   .trust-row li {
     letter-spacing: 0.03em;

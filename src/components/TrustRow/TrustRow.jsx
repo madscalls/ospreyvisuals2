@@ -7,7 +7,7 @@ const Icon = ({ children }) => (
   </svg>
 );
 
-/** Homepage band above the small print: Google rating (once real numbers are in), plus two trust points. */
+/** Homepage band above the small print: Google rating (once real numbers are in) and the free-quotes promise, side by side. */
 export default function TrustRow() {
   const r = GOOGLE_REVIEWS;
   const stars = (
@@ -29,14 +29,6 @@ export default function TrustRow() {
           )}
         </li>
       )}
-      <li>
-        <Icon>
-          <path d="M3 21h18" />
-          <path d="M5 21V8l7-5 7 5v13" />
-          <path d="M9 21v-6h6v6" />
-        </Icon>
-        <span>Design, print &amp; install under one roof</span>
-      </li>
       <li>
         <Icon>
           <circle cx="12" cy="12" r="9" />
