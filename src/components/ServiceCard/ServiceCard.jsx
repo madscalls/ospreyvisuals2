@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { servicePageFor } from '../../data/servicePages';
 import './ServiceCard.css';
 
 /**
@@ -18,9 +20,10 @@ export default function ServiceCard({ id, title, art, tagline, offerings = [], i
       </div>
 
       <ul className="service-card__list" aria-label={`${title} services`}>
-        {offerings.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
+        {offerings.map((item) => {
+          const page = servicePageFor(item); // offerings with their own page link to it
+          return <li key={item}>{page ? <Link to={`/services/${page.slug}`} className="service-card__link">{item}</Link> : item}</li>;
+        })}
       </ul>
     </article>
   );

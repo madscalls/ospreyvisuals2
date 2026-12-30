@@ -1,3 +1,4 @@
+import { trackLead } from '../hooks/useGoogleAnalytics.js';
 /*
   Sends the contact form.
 
@@ -79,6 +80,7 @@ export async function sendContactForm(formData, uploaded = []) {
     const json = await res.json().catch(() => ({}));
     if (!res.ok || json.success === false) throw new Error(json.message || `Send failed (${res.status})`);
     if (!uploaded.length) countQuoteRequest();
+    trackLead({ withFiles: uploaded.length > 0 });
     return;
   }
 

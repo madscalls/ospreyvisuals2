@@ -208,7 +208,7 @@ export const POLICIES = {
     "blocks": [
       {
         "type": "p",
-        "text": "Effective date: December 18, 2026"
+        "text": "Effective date: January 1, 2027"
       },
       {
         "type": "h",
@@ -256,11 +256,11 @@ export const POLICIES = {
       },
       {
         "type": "h",
-        "text": "6. Cookies and Future Analytics"
+        "text": "6. Cookies and Analytics"
       },
       {
         "type": "p",
-        "text": "Our website or hosting services may use technical storage or similar mechanisms necessary for functionality and security. We use Cloudflare Web Analytics to count visits, pages viewed, referring websites, device types and approximate country; it does not use cookies or track you across other websites. We may also use Google Analytics to understand how visitors find and use the website. Google Analytics may set cookies and processes data under Google's own privacy terms; you can opt out with Google's Analytics opt-out browser add-on (https://tools.google.com/dlpage/gaoptout) or your browser's cookie settings. We do not currently use advertising pixels or remarketing. Before adding any other tracking technology, we will update this Policy and provide consent or opt-out choices where applicable."
+        "text": "Our website or hosting services may use technical storage or similar mechanisms necessary for functionality and security. We use Cloudflare Web Analytics to count visits, pages viewed, referring websites, device types and approximate country; it does not use cookies or track you across other websites. We also use Google Analytics, loaded through Google Tag Manager, to understand how visitors find and use the website, such as which pages are viewed, how visitors arrived, and general device and location information. Google Analytics may set cookies and processes data under Google's own privacy terms (https://policies.google.com/privacy). We use this information in aggregate to improve the website and do not use it to identify individual visitors. Google Tag Manager is a tool for managing these measurement scripts and does not itself collect personal information; you can opt out with Google's Analytics opt-out browser add-on (https://tools.google.com/dlpage/gaoptout) or your browser's cookie settings. We also use Google Ads conversion measurement, through the same Google tag, to see whether our ads lead to visits and quote requests. When you submit our quote form, we record that a request was sent (not its contents) so it can be counted as an ad result. You can manage how Google uses this information in your Google ad settings (https://adssettings.google.com). We do not currently use remarketing, which means showing you ads elsewhere based on your visit to our website. Before adding any other tracking technology, we will update this Policy and provide consent or opt-out choices where applicable."
       },
       {
         "type": "h",

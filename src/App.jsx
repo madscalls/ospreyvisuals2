@@ -13,6 +13,7 @@ import Policy from './pages/Policy/Policy.jsx';
 import Faq from './pages/Faq/Faq.jsx';
 import { POLICY_LIST } from './data/policies';
 import Services from './pages/Services/Services.jsx';
+import ServicePage from './pages/ServicePage/ServicePage.jsx';
 import About from './pages/About/About.jsx';
 import Shop from './pages/Shop/Shop.jsx';
 import Contact from './pages/Contact/Contact.jsx';
@@ -45,13 +46,14 @@ function AdminPage() {
 function Site() {
   const location = useLocation();
   usePreloadPages(location.pathname);
-  useGoogleAnalytics(location.pathname); // public pages only; off until VITE_GA_ID is set
+  useGoogleAnalytics(); // public pages only; off until VITE_GTM_ID is set
 
   const isGallery = location.pathname.startsWith('/work/');
   const isPolicy = POLICY_LIST.some((p) => p.path === location.pathname);
   const isFaq = location.pathname === '/faq';
+  const isServicePage = location.pathname.startsWith('/services/');
   // Long pages scroll instead of fitting one screen: galleries (any number of photos) and the policy pages
-  const scrolls = isGallery || isPolicy || isFaq;
+  const scrolls = isGallery || isPolicy || isFaq || isServicePage;
   // Contact, Services, About and Work fill the screen themselves, so the footer tagline is left off there
   const noFooter = ['/contact', '/services', '/about', '/work'].includes(location.pathname) || scrolls;
 
@@ -59,7 +61,7 @@ function Site() {
     document.documentElement.classList.toggle('page-scroll', scrolls);
   }, [scrolls]);
   // Services: the backdrop's painted sky shows only at the top, behind the palm-tree splash
-  const plainPaper = location.pathname === '/services' || isFaq; // FAQ: plain paper behind the questions so they read easily
+  const plainPaper = location.pathname === '/services' || isFaq || isServicePage; // FAQ: plain paper behind the questions so they read easily
 
   // First-load intro: while this class is on, components play their staggered fade-in
   // (text → truck scene → everything else). Removed once everything (incl. the birds' glide-in) has finished.
@@ -85,6 +87,7 @@ function Site() {
               <Route path="/work/search" element={<WorkSearch />} />
               <Route path="/work/:slug" element={<Gallery />} />
               <Route path="/services" element={<Services />} />
+              <Route path="/services/:slug" element={<ServicePage />} />
               <Route path="/about" element={<About />} />
               <Route path="/shop" element={<Shop />} />
               <Route path="/contact" element={<Contact />} />

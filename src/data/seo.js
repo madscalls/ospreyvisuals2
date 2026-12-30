@@ -15,6 +15,7 @@ import { WORK_CATEGORIES, findCategory } from './work';
 import { POLICIES } from './policies';
 import { CONTACT, SOCIALS } from './contact';
 import { FAQS } from './faq';
+import { SERVICE_PAGES, findServicePage } from './servicePages';
 
 export const SITE_URL = 'https://ospreyvisuals.com';
 export const SITE_NAME = 'Osprey Visuals';
@@ -87,6 +88,8 @@ const POLICY_DESCRIPTIONS = {
 /** Title, description and indexing for a page address. Unknown addresses get the home page's. */
 export function pageMeta(pathname) {
   if (STATIC_PAGES[pathname]) return STATIC_PAGES[pathname];
+  const service = pathname.startsWith('/services/') && findServicePage(pathname.slice(10));
+  if (service) return { title: service.metaTitle, description: service.metaDescription };
   const policy = Object.entries(POLICIES).find(([, p]) => p.path === pathname);
   if (policy) {
     const [slug, p] = policy;
@@ -107,6 +110,7 @@ export const PRERENDER_ROUTES = [
   '/work',
   ...WORK_CATEGORIES.map((c) => `/work/${c.slug}`),
   '/services',
+  ...SERVICE_PAGES.map((p) => `/services/${p.slug}`),
   '/about',
   '/shop',
   '/contact',
@@ -165,12 +169,34 @@ export function structuredData(pathname) {
     const trail = [{ name: 'Home', path: '/' }];
     const gallery = pathname.startsWith('/work/') && findCategory(pathname.slice(6));
     if (gallery) trail.push({ name: 'Work', path: '/work' });
-    trail.push({ name: pathname === '/faq' ? 'FAQ' : pageMeta(pathname).title.split(' | ')[0], path: pathname });
+    const service = pathname.startsWith('/services/') && findServicePage(pathname.slice(10));
+    if (service) trail.push({ name: 'Services', path: '/services' });
+    trail.push({ name: pathname === '/faq' ? 'FAQ' : service ? service.breadcrumb : pageMeta(pathname).title.split(' | ')[0], path: pathname });
     out.push({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: `${SITE_URL}${t.path === '/' ? '/' : t.path}` })),
     });
+  }
+  const servicePage = pathname.startsWith('/services/') && findServicePage(pathname.slice(10));
+  if (servicePage) {
+    out.push(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: servicePage.breadcrumb,
+        serviceType: servicePage.breadcrumb,
+        description: servicePage.metaDescription,
+        url: `${SITE_URL}${pathname}`,
+        provider: { '@id': `${SITE_URL}/#business` },
+        areaServed: BUSINESS.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name: `${name}, Florida` })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: servicePage.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      }
+    );
   }
   if (pathname === '/faq') {
     out.push({
@@ -201,6 +227,7 @@ export function llmsTxt() {
     '## Pages',
     '',
     `- [Services](${SITE_URL}/services): everything we offer`,
+    ...SERVICE_PAGES.map((p) => `  - [${p.breadcrumb}](${SITE_URL}/services/${p.slug}): ${p.metaDescription}`),
     `- [Our work](${SITE_URL}/work): project galleries by service`,
     ...WORK_CATEGORIES.map((c) => `  - [${c.title}](${SITE_URL}/work/${c.slug}): ${c.tagline}`),
     `- [About](${SITE_URL}/about): how we work and what we believe`,
